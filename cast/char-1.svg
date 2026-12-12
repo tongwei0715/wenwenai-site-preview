@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M20 44
+           C20 20 34 8 50 8
+           C66 8 80 20 80 44
+           L80 86
+           C76 80 70 78 66 84
+           C62 78 56 78 50 86
+           C44 78 38 78 34 84
+           C30 78 24 80 20 86
+           Z"
+        fill="#F5B820" stroke="#F5B820" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="33" y="34" width="10" height="10" rx="2.5" fill="#fff"/>
+  <rect x="57" y="34" width="10" height="10" rx="2.5" fill="#fff"/>
+</svg>

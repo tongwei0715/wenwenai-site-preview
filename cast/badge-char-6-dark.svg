@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#E8E8E8"/>
+  <g transform="translate(50 50) scale(0.78) translate(-50 -50)" opacity="0.92">
+    <path d="M18 20
+           C28 10 42 14 50 24
+           L82 46
+           C90 52 90 60 82 66
+           L50 88
+           C42 96 26 94 18 84
+           C10 74 10 32 18 20
+           Z"
+        fill="#B8B8B8" stroke="#B8B8B8" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="33" y="42" width="10" height="10" rx="2.5" fill="#fff"/>
+  <rect x="57" y="42" width="10" height="10" rx="2.5" fill="#fff"/>
+  </g>
+  <!-- bold eyes on top so faces stay readable at 30px -->
+  <rect x="28" y="38" width="12" height="20" rx="5.5" fill="#fff"/>
+  <rect x="52" y="38" width="12" height="20" rx="5.5" fill="#fff"/>
+</svg>

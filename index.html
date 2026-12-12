@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#fcfcfc" />
+<meta name="description" content="问问Ai：在手机内免 Root 运行 Ubuntu 24.04 与 Node.js 24。屏幕智能操控、实时语音、本地优先的 Android 工作站。" />
+<title>问问Ai — 遇事不决 · 问问 Ai</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/product-tokens.css" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/display.css" />
+<link rel="stylesheet" href="css/wenwen-overrides.css" />
+</head>
+<body class="ww-page">
+  <div id="intro" role="dialog" aria-label="开场动画" aria-modal="true">
+    <button type="button" class="intro-skip" id="intro-skip" data-i18n="intro.skip">跳过</button>
+    <div class="intro-stage">
+      <img src="media/wenwen-launch.gif" alt="问问Ai 开机动画" width="260" height="562" />
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="问问Ai 首页">
+        <img src="logo.svg" width="30" height="30" alt="" />
+        <span>问问Ai</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#devices" data-i18n="nav.devices">能力总览</a>
+        <a href="#capabilities" data-i18n="nav.caps">功能</a>
+        <a href="#control" data-i18n="nav.control">确认与权限</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+      <div class="display-controls">
+        <div class="language-control" role="group" aria-label="语言">
+          <button type="button" id="lang-zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" id="lang-en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <label class="theme-control">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"></path></svg>
+          <span class="sr-only" data-i18n="theme.label">外观</span>
+          <select id="theme-select" aria-label="选择外观">
+            <option value="light" data-i18n="theme.light">浅色</option>
+            <option value="dark" data-i18n="theme.dark">深色</option>
+            <option value="system" data-i18n="theme.system">跟随系统</option>
+          </select>
+        </label>
+      </div>
+      <a class="github-link" href="https://github.com/tongwei0715/wenwenai-plus" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+      <a class="button button-brand button-small nav-download" href="#download"><span data-i18n="nav.cta">下载问问Ai</span> <span aria-hidden="true">↓</span></a>
+      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="移动导航" hidden>
+      <a href="#devices" data-i18n="nav.devices">能力总览</a>
+      <a href="#capabilities" data-i18n="nav.caps">功能</a>
+      <a href="#control" data-i18n="nav.control">确认与权限</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="section-wrap">
+        <a href="#download" class="release-pill"><span class="status-dot"></span> <span data-i18n="hero.pill">全能工作站版 v1.7.1 已发布</span></a>
+
+        <div class="cast cast-desktop" aria-hidden="true">
+          <img class="cast-1" src="cast/char-1.svg?v=17a" alt="" width="72" height="72" />
+          <img class="cast-2" src="cast/char-2.svg?v=17a" alt="" width="78" height="78" />
+          <img class="cast-3" src="cast/char-3.svg?v=17a" alt="" width="70" height="70" />
+          <img class="cast-pi" src="logo.svg" alt="" width="104" height="104" />
+          <img class="cast-4" src="cast/char-4.svg?v=17a" alt="" width="72" height="72" />
+          <img class="cast-5" src="cast/char-5.svg?v=17a" alt="" width="76" height="76" />
+          <img class="cast-6 cast-ink-light" src="cast/char-6.svg?v=17a" alt="" width="68" height="68" />
+          <img class="cast-6 cast-ink-dark" src="cast/char-6-dark.svg?v=17a" alt="" width="68" height="68" />
+        </div>
+        <div class="cast cast-mobile" aria-hidden="true">
+          <img class="cast-1" src="cast/m-char-1.svg?v=17a" alt="" width="66" height="66" />
+          <img class="cast-2" src="cast/m-char-2.svg?v=17a" alt="" width="70" height="70" />
+          <img class="cast-3" src="cast/m-char-3.svg?v=17a" alt="" width="64" height="64" />
+          <img class="cast-pi" src="logo.svg" alt="" width="96" height="96" />
+          <img class="cast-4" src="cast/m-char-4.svg?v=17a" alt="" width="66" height="66" />
+          <img class="cast-5" src="cast/m-char-5.svg?v=17a" alt="" width="68" height="68" />
+          <img class="cast-6" src="cast/m-char-6.svg?v=17a" alt="" width="62" height="62" />
+        </div>
+
+        <h1 id="hero-title">问问Ai<br /><span class="gradient-text" data-i18n="hero.tag" data-i18n-html="hero.tagHtml">遇事不决 · 问问 Ai</span></h1>
+        <p class="hero-description" data-i18n-html="hero.desc">在手机上免&nbsp;Root 运行 Ubuntu&nbsp;24.04、Node.js&nbsp;24 与 Python。<br class="desktop-br" />支持屏幕智能操控与<span class="nowrap">实时语音</span>，<span class="nowrap">密钥始终留在本机</span>。</p>
+        <div class="hero-actions">
+          <a class="button button-brand button-large" href="https://ghfast.top/https://github.com/tongwei0715/wenwenai-plus/releases/download/v1.7.1/wenwen-ai-1.7.1-arm64.apk"><span data-i18n="hero.cta1">下载全能工作站版</span> <span aria-hidden="true">↓</span></a>
+          <a class="button button-large" href="https://ghfast.top/https://github.com/tongwei0715/DSH-Android/releases/download/v0.3.11/WenWen-0.3.11-arm64.apk" data-i18n="hero.cta2">轻量操控版 v0.3.11</a>
+        </div>
+        <p class="platform-note"><span>Android 8.0+</span><span>ARM64</span><span class="chip-size">254.4 MB</span><span class="chip-size">96.5 MB</span><i></i><span data-i18n="hero.available">现已可下载</span><i></i><span>DeepSeek</span><span>OpenAI</span><span>Anthropic</span><span>Gemini</span></p>
+
+        <section class="sponsors" aria-labelledby="sponsors-title">
+          <p class="sponsors-title" id="sponsors-title" data-i18n="hero.local">本地优先</p>
+          <ul class="sponsor-list">
+            <li>
+              <div class="sponsor-card" style="cursor:default">
+                <img src="logo.svg" width="20" height="20" alt="" style="border-radius:5px" />
+                <span data-i18n-html="hero.localLine">密钥不出机 · <span class="nowrap">直连</span>你选择的模型服务商</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <figure class="hero-shot">
+          <img src="assets/hero-stage.jpg?v=21a" width="1920" height="1200" alt="问问Ai 真机界面展示" fetchpriority="high" />
+          <figcaption data-i18n="hero.cap">真机界面</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="gallery" class="video-section section-wrap" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="gallery.eye">真机展示</span>
+        <h2 id="gallery-title" data-i18n="gallery.title">看看问问在手机上做什么</h2>
+        <p data-i18n="gallery.desc">以下均为真机截图，展示屏幕智能操控与实时语音。</p>
+      </div>
+      <div class="feature-shot-pair">
+        <figure class="shot-card">
+          <h3 class="video-title" data-i18n="gallery.c1t">屏幕智能操控 · 关键一步先问你</h3>
+          <div class="cap-shot tone-blue">
+            <div class="cap-frame"><img src="assets/card-control.jpg" alt="屏幕智能操控" width="1280" height="720" loading="lazy" /></div>
+          </div>
+          <figcaption data-i18n="gallery.c1c">密码、支付、银行与系统设置会先停下确认</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <h3 class="video-title" data-i18n="gallery.c2t">实时语音 · 可打断 · 可离线听写</h3>
+          <div class="cap-shot tone-violet">
+            <div class="cap-frame"><img src="assets/card-voice.jpg" alt="实时语音" width="1280" height="720" loading="lazy" /></div>
+          </div>
+          <figcaption data-i18n="gallery.c2c">飞行模式下仍可本机听写</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="devices" class="flow-section section-wrap tone-violet" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <h2 id="flow-title" data-i18n="flow.title">从一台 Android 手机开始</h2>
+        <p data-i18n-html="flow.desc">免 Root 跑完整 Linux 容器，屏幕操控与语音都在<span class="nowrap">本机完成</span>。需要确认的操作会先交给你。</p>
+      </div>
+      <ul class="device-cards">
+        <li class="device-card tone-violet">
+          <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+          <h3 data-i18n="flow.d1t">手机本体</h3>
+          <p data-i18n="flow.d1p">Android 上运行问问Ai：对话、操控、语音与本地容器都在这里。</p>
+        </li>
+        <li class="device-card tone-teal">
+          <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></span>
+          <h3 data-i18n="flow.d2t">家里电脑</h3>
+          <p data-i18n="flow.d2p">扫码连接家里电脑，出门也能接着处理任务。</p>
+        </li>
+        <li class="device-card tone-pink">
+          <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+          <h3 data-i18n="flow.d3t">本地 Linux</h3>
+          <p data-i18n="flow.d3p">Ubuntu 24.04 + Node.js 24 + Python，apt / npm / pip 可扩展。</p>
+        </li>
+      </ul>
+
+      <div class="flow-tabs-wrap">
+        <div class="flow-tabs" role="tablist" aria-label="操作流程">
+          <button id="flow-tab-control" type="button" role="tab" aria-selected="true" aria-controls="flow-panel" data-flow="control"><span data-i18n="flow.tab1">屏幕操控</span></button>
+          <button id="flow-tab-confirm" type="button" role="tab" aria-selected="false" aria-controls="flow-panel" data-flow="confirm" tabindex="-1"><span data-i18n="flow.tab2">关键确认</span></button>
+          <button id="flow-tab-linux" type="button" role="tab" aria-selected="false" aria-controls="flow-panel" data-flow="linux" tabindex="-1"><span data-i18n="flow.tab3">本地脚本</span></button>
+          <button id="flow-tab-voice" type="button" role="tab" aria-selected="false" aria-controls="flow-panel" data-flow="voice" tabindex="-1"><span data-i18n="flow.tab4">实时语音</span></button>
+        </div>
+      </div>
+      <div class="flow-panel in-view" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-control">
+        <div class="flow-diagrams">
+          <div class="flow-diagram" data-flow-diagram="control">
+            <p class="diagram-head"><span class="diagram-count">1 / 4</span><span data-i18n="flow.c1h">在设置里点开「关于手机」</span></p>
+            <ol class="lanes" aria-hidden="true">
+              <li class="lane lane-phone" data-i18n="flow.lane.you">你</li>
+              <li class="lane lane-brain" data-i18n="flow.lane.chat">问问对话</li>
+              <li class="lane lane-records" data-i18n="flow.lane.screen">屏幕操控</li>
+              <li class="lane lane-model" data-i18n="flow.lane.model">模型服务商</li>
+              <li class="lane lane-runner is-idle" data-i18n="flow.lane.linux">本机 Linux</li>
+            </ol>
+            <ol class="seq idle-runner" aria-label="屏幕操控流程">
+              <li class="step self from-phone"><div class="msg gs-1 k-1"><span class="step-n">1</span><span class="step-box" data-i18n-html="flow.c1s1">你说：打开设置，点<span class="nowrap">「关于手机」</span></span></div></li>
+              <li class="step from-phone dir-right"><div class="msg gs-1 k-2"><span class="step-n">2</span><span class="step-route"><span class="lane-tag lane-phone">你</span><span class="route-arrow">→</span><span class="lane-tag lane-brain">问问对话</span></span><span class="step-label" data-i18n="flow.c1s2">解析意图，生成可执行步骤</span><span class="step-line"></span></div></li>
+              <li class="step from-brain dir-right"><div class="msg gs-2 k-2"><span class="step-n">3</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-records">屏幕操控</span></span><span class="step-label" data-i18n="flow.c1s3">识别页面并点击目标</span><span class="step-line"></span><span class="step-note" data-i18n="flow.c1s3n">日常点按、滑动可代劳</span></div></li>
+              <li class="step from-brain dir-right"><div class="msg gs-2 k-3"><span class="step-n">4</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-model">模型服务商</span></span><span class="step-label" data-i18n="flow.c1s4">必要时请求模型协助理解界面</span><span class="step-line"></span><span class="step-note" data-i18n="flow.c1s4n">只发送需要的界面文本</span></div></li>
+              <li class="step from-model dir-left"><div class="msg gs-2 k-3"><span class="step-n">5</span><span class="step-route"><span class="lane-tag lane-model">模型服务商</span><span class="route-arrow">→</span><span class="lane-tag lane-brain">问问对话</span></span><span class="step-label" data-i18n="flow.c1s5">返回下一步建议</span><span class="step-line"></span></div></li>
+              <li class="step from-records dir-left"><div class="msg gs-1 k-3"><span class="step-n">6</span><span class="step-route"><span class="lane-tag lane-records">屏幕操控</span><span class="route-arrow">→</span><span class="lane-tag lane-phone">你</span></span><span class="step-label" data-i18n="flow.c1s6">完成并回报结果</span><span class="step-line"></span></div></li>
+            </ol>
+          </div>
+
+          <div class="flow-diagram" data-flow-diagram="confirm" hidden>
+            <p class="diagram-head"><span class="diagram-count">2 / 4</span><span data-i18n="flow.c2h">遇到密码或支付时先停下</span></p>
+            <ol class="lanes" aria-hidden="true">
+              <li class="lane lane-phone" data-i18n="flow.lane.you">你</li>
+              <li class="lane lane-brain" data-i18n="flow.lane.chat">问问对话</li>
+              <li class="lane lane-records" data-i18n="flow.lane.screen">屏幕操控</li>
+              <li class="lane lane-model" data-i18n="flow.lane.model">模型服务商</li>
+              <li class="lane lane-runner is-idle" data-i18n="flow.lane.linux">本机 Linux</li>
+            </ol>
+            <ol class="seq idle-runner" aria-label="关键确认流程">
+              <li class="step self from-records"><div class="msg gs-3 k-1"><span class="step-n">1</span><span class="step-box" data-i18n="flow.c2s1">识别到密码 / 支付 / 银行界面</span></div></li>
+              <li class="step from-records dir-left"><div class="msg gs-1 k-3"><span class="step-n">2</span><span class="step-route"><span class="lane-tag lane-records">屏幕操控</span><span class="route-arrow">→</span><span class="lane-tag lane-phone">你</span></span><span class="step-label" data-i18n="flow.c2s2">自动暂停，把关键一步交还给你</span><span class="step-line"></span><span class="step-note" data-i18n="flow.c2s2n">不会代填密码或完成支付</span></div></li>
+              <li class="step self from-phone"><div class="msg gs-1 k-1"><span class="step-n">3</span><span class="step-box" data-i18n="flow.c2s3">你确认或亲自完成这一步</span></div></li>
+              <li class="step from-phone dir-right"><div class="msg gs-1 k-3"><span class="step-n">4</span><span class="step-route"><span class="lane-tag lane-phone">你</span><span class="route-arrow">→</span><span class="lane-tag lane-records">屏幕操控</span></span><span class="step-label" data-i18n="flow.c2s4">确认后继续后续日常操作</span><span class="step-line"></span></div></li>
+            </ol>
+          </div>
+
+          <div class="flow-diagram" data-flow-diagram="linux" hidden>
+            <p class="diagram-head"><span class="diagram-count">3 / 4</span><span data-i18n="flow.c3h">在本机跑脚本并导出表格</span></p>
+            <ol class="lanes" aria-hidden="true">
+              <li class="lane lane-phone" data-i18n="flow.lane.you">你</li>
+              <li class="lane lane-brain" data-i18n="flow.lane.chat">问问对话</li>
+              <li class="lane lane-records is-idle" data-i18n="flow.lane.screen">屏幕操控</li>
+              <li class="lane lane-model" data-i18n="flow.lane.model">模型服务商</li>
+              <li class="lane lane-runner" data-i18n="flow.lane.linux">本机 Linux</li>
+            </ol>
+            <ol class="seq idle-records" aria-label="本地脚本流程">
+              <li class="step self from-phone"><div class="msg gs-1 k-1"><span class="step-n">1</span><span class="step-box" data-i18n="flow.c3s1">你说：把账单汇总成表格</span></div></li>
+              <li class="step from-phone dir-right"><div class="msg gs-1 k-2"><span class="step-n">2</span><span class="step-route"><span class="lane-tag lane-phone">你</span><span class="route-arrow">→</span><span class="lane-tag lane-brain">问问对话</span></span><span class="step-label" data-i18n="flow.c3s2">规划 Python / shell 步骤</span><span class="step-line"></span></div></li>
+              <li class="step from-brain dir-right"><div class="msg gs-2 k-4"><span class="step-n">3</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-runner">本机 Linux</span></span><span class="step-label" data-i18n="flow.c3s3">在 Ubuntu 容器内执行脚本</span><span class="step-line"></span><span class="step-note" data-i18n="flow.c3s3n">免 Root · 过程留在本机</span></div></li>
+              <li class="step from-brain dir-right"><div class="msg gs-2 k-3"><span class="step-n">4</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-model">模型服务商</span></span><span class="step-label" data-i18n="flow.c3s4">必要时请模型协助整理摘要</span><span class="step-line"></span></div></li>
+              <li class="step from-runner dir-left"><div class="msg gs-1 k-5"><span class="step-n">5</span><span class="step-route"><span class="lane-tag lane-runner">本机 Linux</span><span class="route-arrow">→</span><span class="lane-tag lane-phone">你</span></span><span class="step-label" data-i18n="flow.c3s5">导出表格并回传结果</span><span class="step-line"></span></div></li>
+            </ol>
+          </div>
+
+          <div class="flow-diagram" data-flow-diagram="voice" hidden>
+            <p class="diagram-head"><span class="diagram-count">4 / 4</span><span data-i18n="flow.c4h">实时语音通话，可打断</span></p>
+            <ol class="lanes" aria-hidden="true">
+              <li class="lane lane-phone" data-i18n="flow.lane.you">你</li>
+              <li class="lane lane-brain" data-i18n="flow.lane.chat">问问对话</li>
+              <li class="lane lane-records is-idle" data-i18n="flow.lane.screen">屏幕操控</li>
+              <li class="lane lane-model" data-i18n="flow.lane.model">模型服务商</li>
+              <li class="lane lane-runner" data-i18n="flow.lane.linux">本机听写</li>
+            </ol>
+            <ol class="seq idle-records" aria-label="实时语音流程">
+              <li class="step self from-phone"><div class="msg gs-1 k-1"><span class="step-n">1</span><span class="step-box" data-i18n="flow.c4s1">你开口说话</span></div></li>
+              <li class="step from-phone dir-right"><div class="msg gs-1 k-5"><span class="step-n">2</span><span class="step-route"><span class="lane-tag lane-phone">你</span><span class="route-arrow">→</span><span class="lane-tag lane-runner">本机听写</span></span><span class="step-label" data-i18n="flow.c4s2">本机听写（可离线）</span><span class="step-line"></span></div></li>
+              <li class="step from-runner dir-left"><div class="msg gs-2 k-4"><span class="step-n">3</span><span class="step-route"><span class="lane-tag lane-runner">本机听写</span><span class="route-arrow">→</span><span class="lane-tag lane-brain">问问对话</span></span><span class="step-label" data-i18n="flow.c4s3">转成文字进入对话</span><span class="step-line"></span></div></li>
+              <li class="step from-brain dir-right"><div class="msg gs-2 k-3"><span class="step-n">4</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-model">模型服务商</span></span><span class="step-label" data-i18n="flow.c4s4">生成回复（可随时打断）</span><span class="step-line"></span></div></li>
+              <li class="step from-brain dir-left"><div class="msg gs-1 k-2"><span class="step-n">5</span><span class="step-route"><span class="lane-tag lane-brain">问问对话</span><span class="route-arrow">→</span><span class="lane-tag lane-phone">你</span></span><span class="step-label" data-i18n="flow.c4s5">语音播报结果</span><span class="step-line"></span></div></li>
+            </ol>
+          </div>
+        </div>
+        <p class="flow-caption" data-i18n="flow.caption">数据怎么走 · 四个真实场景</p>
+        <div class="flow-text">
+          <p data-flow-text="control" data-i18n="flow.c1t">你让问问在手机上操作界面。日常点按、输入、滑动可以代劳；涉及密码、支付、银行与系统设置时会先停下来问你。</p>
+          <p data-flow-text="confirm" hidden data-i18n="flow.c2t">屏幕智能操控检测到敏感界面会自动暂停。你确认或亲自完成后，才继续后面的步骤。</p>
+          <p data-flow-text="linux" hidden data-i18n="flow.c3t">全能工作站版内置免 Root 的 Ubuntu 24.04。读账单、跑脚本、导出表格，过程留在本机完成。</p>
+          <p data-flow-text="voice" hidden data-i18n="flow.c4t">实时通话可打断。飞行模式下仍可本机听写；需要联网模型时，密钥直连你选择的服务商。</p>
+        </div>
+        <div class="flow-facts">
+          <span data-i18n="flow.f1">免 Root</span>
+          <span data-i18n="flow.f2">本地优先</span>
+          <span data-i18n="flow.f3">关键操作先确认</span>
+          <span data-i18n="flow.f4">密钥不出机</span>
+          <span data-i18n="flow.f5">可打断语音</span>
+          <span data-i18n="flow.f6">升级不丢数据</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="capabilities-section section-wrap tone-pink" aria-labelledby="cap-title">
+      <div class="section-heading split">
+        <div><h2 id="cap-title" data-i18n="cap.title">手机上的完整工作站</h2></div>
+        <p data-i18n-html="cap.desc">Linux 容器、屏幕操控、语音、出图、插件与<span class="nowrap">远程电脑</span>，都在一台 Android 手机上。</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card cap-wide tone-violet">
+          <div class="cap-shot"><div class="cap-frame fill"><img src="assets/cap-01.jpg" alt="本机 Linux" width="960" height="600" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 7h12v10H6z"/></svg></span><span data-i18n="cap.1t">免 Root 跑 Ubuntu 与 Python</span></h3>
+            <p data-i18n-html="cap.1p">读账单、跑脚本、导出表格，过程留在<span class="nowrap">本机完成</span>。</p>
+          </div>
+        </article>
+        <article class="cap-card cap-wide tone-blue">
+          <div class="cap-shot"><div class="cap-frame fill"><img src="assets/cap-02.jpg" alt="屏幕操控" width="960" height="600" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span data-i18n="cap.2t">屏幕智能操控</span></h3>
+            <p data-i18n="cap.2p">点按、输入、滑动可代劳；密码、支付、银行与系统设置会先停下问你。</p>
+          </div>
+        </article>
+        <article class="cap-card tone-green">
+          <div class="cap-shot"><div class="cap-frame fill pet-frame"><img src="assets/cap-05.jpg" alt="问问仔" width="840" height="580" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span><span data-i18n="cap.3t">像素伙伴问问仔</span></h3>
+            <p data-i18n-html="cap.3p">守在输入框旁，随任务切换状态，配合<span class="nowrap">本地引擎</span>。</p>
+          </div>
+        </article>
+        <article class="cap-card tone-teal">
+          <div class="cap-shot"><div class="cap-frame fill tall-frame"><img src="assets/cap-03.jpg" alt="出图" width="840" height="580" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><span data-i18n="cap.4t">一句话出图</span></h3>
+            <p data-i18n="cap.4p">在对话流中直接创作与保存图像。</p>
+          </div>
+        </article>
+        <article class="cap-card tone-orange">
+          <div class="cap-shot"><div class="cap-frame fill tall-frame"><img src="assets/cap-06.jpg" alt="远程电脑" width="840" height="580" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></span><span data-i18n="cap.5t">扫码连家里电脑</span></h3>
+            <p data-i18n="cap.5p">出门也能接着处理任务，本机与家里电脑配合。</p>
+          </div>
+        </article>
+        <article class="cap-card cap-wide tone-pink">
+          <div class="cap-shot"><div class="cap-frame fill plugin-frame"><img src="assets/cap-07.jpg" alt="插件市场" width="840" height="494" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg></span><span data-i18n="cap.6t">插件市场</span></h3>
+            <p data-i18n="cap.6p">扩展搜索、办公与自动化；也支持酒馆玩法包。</p>
+          </div>
+        </article>
+        <article class="cap-card cap-wide tone-amber">
+          <div class="cap-shot"><div class="cap-frame fill"><img src="assets/cap-04.jpg" alt="语音与模型" width="960" height="600" loading="lazy" /></div></div>
+          <div class="cap-body">
+            <h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v3"/></svg></span><span data-i18n="cap.7t">实时语音与主流模型</span></h3>
+            <p data-i18n-html="cap.7p">可打断；DeepSeek、OpenAI、Anthropic、Gemini 及<span class="nowrap">兼容 API</span>，密钥直连服务商。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="control" class="control-section section-wrap tone-blue" aria-labelledby="control-title">
+      <div class="section-heading">
+        <h2 id="control-title" data-i18n="ctrl.title">关键一步，先问你</h2>
+        <p data-i18n-html="ctrl.desc">屏幕智能操控可代劳日常操作；涉及密码、支付、银行和系统设置时会先停下来，<span class="nowrap">交还给你确认。</span></p>
+      </div>
+      <div class="control-grid">
+        <div class="control-details">
+          <article class="tone-green">
+            <span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div>
+              <h3 data-i18n="ctrl.1t">数据留在本机</h3>
+              <p data-i18n-html="ctrl.1p">对话、密钥与容器工具包都在手机上。<span class="nowrap">直连</span>你选择的模型服务商，中间不经过<span class="nowrap">第三方</span>留存。</p>
+            </div>
+          </article>
+          <article class="tone-orange">
+            <span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8l2.8-2.8M17 7l2.8-2.8"/></svg></span>
+            <div>
+              <h3 data-i18n="ctrl.2t">你来设定边界</h3>
+              <p data-i18n-html="ctrl.2p">密码、支付、银行与系统权限会<span class="nowrap">自动暂停</span>。日常点按、输入、滑动可继续代劳。</p>
+            </div>
+          </article>
+          <article class="tone-blue">
+            <span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z"/></svg></span>
+            <div>
+              <h3 data-i18n="ctrl.3t">升级不丢数据</h3>
+              <p data-i18n="ctrl.3p">同一证书签名覆盖安装即可，对话、密钥与容器工具包均保留。</p>
+            </div>
+          </article>
+        </div>
+        <figure class="audit-shot">
+          <div class="audit-frame">
+            <div class="cap-frame fill" style="aspect-ratio:840/622">
+              <img src="assets/audit-panel.jpg" alt="确认与权限示意" width="1080" height="800" loading="lazy" />
+            </div>
+          </div>
+          <figcaption data-i18n="ctrl.cap">屏幕智能操控 · 真机界面</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="download" class="download-section section-wrap" aria-labelledby="download-title">
+      <div class="download-panel">
+        <div class="download-copy">
+          <span class="eyebrow" data-i18n="dl.eye">装进手机，随时可问</span>
+          <h2 id="download-title"><span data-i18n-html="dl.title">下载问问Ai<br />开始本机工作站</span></h2>
+          <p id="release-summary" data-i18n="dl.summary">全能工作站版 v1.7.1 · 轻量操控版 v0.3.11 · Android 8.0+ ARM64</p>
+          <ol class="steps">
+            <li>
+              <span class="step-count">1</span>
+              <div>
+                <h3 data-i18n="dl.s1t">选择版本</h3>
+                <p data-i18n-html="dl.s1p">全能版含 Ubuntu、语音、酒馆与<span class="nowrap">问问仔</span>；轻量版更小，可与全能版<span class="nowrap">共存</span>。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-count">2</span>
+              <div>
+                <h3 data-i18n="dl.s2t">配置模型</h3>
+                <p data-i18n-html="dl.s2p">填入 DeepSeek、OpenAI、Anthropic、Gemini 或兼容 API 的<span class="nowrap">密钥</span>，密钥留在本机。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-count">3</span>
+              <div>
+                <h3 data-i18n="dl.s3t">开始对话与操控</h3>
+                <p data-i18n="dl.s3p">需要确认的操作会先问你；日常任务可交给屏幕智能操控与本地引擎。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="download-side">
+          <span class="download-status"><span class="status-dot"></span><span data-i18n="dl.status">Android 8.0+ · ARM64 · 安装前请允许未知来源（如系统要求）</span></span>
+          <ul class="download-cards" aria-label="下载版本">
+            <li class="download-card tone-violet">
+              <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg></span>
+              <div class="download-text">
+                <h3 data-i18n="dl.full">全能工作站版</h3>
+                <p data-i18n="dl.fullMeta">v1.7.1 · 254.4 MB · Ubuntu 24.04 + 语音 + 酒馆 + 问问仔</p>
+              </div>
+              <div class="download-pick" style="display:flex;flex-direction:column;gap:8px">
+                <a class="button button-brand button-small" href="https://ghfast.top/https://github.com/tongwei0715/wenwenai-plus/releases/download/v1.7.1/wenwen-ai-1.7.1-arm64.apk" data-i18n="dl.mirror">国内镜像</a>
+                <a class="button button-small" href="https://github.com/tongwei0715/wenwenai-plus/releases/download/v1.7.1/wenwen-ai-1.7.1-arm64.apk">GitHub</a>
+              </div>
+            </li>
+            <li class="download-card tone-blue">
+              <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+              <div class="download-text">
+                <h3 data-i18n="dl.lite">轻量操控版</h3>
+                <p data-i18n="dl.liteMeta">v0.3.11 · 96.5 MB · Bionic Node 24 + 原生工具</p>
+              </div>
+              <div class="download-pick" style="display:flex;flex-direction:column;gap:8px">
+                <a class="button button-brand button-small" href="https://ghfast.top/https://github.com/tongwei0715/DSH-Android/releases/download/v0.3.11/WenWen-0.3.11-arm64.apk" data-i18n="dl.mirror">国内镜像</a>
+                <a class="button button-small" href="https://github.com/tongwei0715/DSH-Android/releases/download/v0.3.11/WenWen-0.3.11-arm64.apk">GitHub</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section section-wrap tone-teal" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="faq.eye">先把关键的事说清</span>
+        <h2 id="faq-title" data-i18n="faq.title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span data-i18n="faq.q1">手机上能跑 Python 做表格吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a1">可以。全能工作站版内置免 Root 的 Ubuntu 24.04 与 Node.js 24，可本地执行 Python、解析文档并生成<span class="nowrap">报表</span>。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q2">屏幕操控遇到密码和支付怎么办？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a2">日常点按、输入、滑动可代劳；涉及银行、<span class="nowrap">支付</span>、密码与系统权限时会自动停下，<span class="nowrap">交还给你确认。</span></p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q3">全能版与轻量版可以同时安装吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a3">可以。全能版含完整 Ubuntu、语音、酒馆、<span class="nowrap">问问仔</span>与远程电脑（254.4 MB）；轻量版 96.5 MB，可与全能版<span class="nowrap">共存</span>。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q4">升级会丢失对话和插件吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n="faq.a4">不会。同一证书签名覆盖安装即可，对话、密钥与容器工具包均保留。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q5">支持哪些模型？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a5">DeepSeek、OpenAI、Anthropic、Gemini 及<span class="nowrap">兼容 API</span>。<span class="nowrap">密钥</span>保存在本机，直连服务商。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q6">需要 Root 吗？数据会上传吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a6">不需要 Root。对话、操控与本地容器都在本机完成；密钥保存在本机，直连你选择的模型服务商，不经问问中转。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q7">支持实时语音吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a7">支持。实时通话可打断；飞行模式下仍可本机听写。需要联网模型时，密钥直连你选择的服务商。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q8">可以连接家里的电脑吗？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a8">可以。全能工作站版支持远程电脑：扫码连接家里电脑后，可在手机上发起本机任务。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q9">系统要求是什么？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p data-i18n-html="faq.a9">Android 8.0+ · ARM64。安装前请按系统提示允许未知来源。全能工作站版约 254.4 MB，轻量操控版约 96.5 MB。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap">
+      <a class="brand" href="#top"><img src="logo.svg" width="28" height="28" alt="" /><span>问问Ai</span></a>
+      <p data-i18n="footer.tag">遇事不决 · 问问 Ai</p>
+      <div class="footer-links">
+        <span>© <span id="year">2026</span> 问问Ai · wenwenai.cn</span>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#capabilities" data-i18n="nav.caps">功能</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </div>
+      <span class="mini-cast" aria-hidden="true">
+        <img src="cast/badge-char-1.svg?v=31a" alt="" width="32" height="32" />
+        <img src="cast/badge-char-2.svg?v=31a" alt="" width="32" height="32" />
+        <img src="cast/badge-char-3.svg?v=31a" alt="" width="32" height="32" />
+        <img src="cast/badge-char-4.svg?v=31a" alt="" width="32" height="32" />
+      </span>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    (function () {
+      var intro = document.getElementById('intro');
+      var skip = document.getElementById('intro-skip');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var done = false;
+      function endIntro() {
+        if (done) return;
+        done = true;
+        if (!intro) return;
+        intro.classList.add('is-done');
+        setTimeout(function () {
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 500);
+      }
+      if (reduce) endIntro();
+      else if (intro) {
+        skip && skip.addEventListener('click', endIntro);
+        setTimeout(endIntro, 3800);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') endIntro();
+        });
+      }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      var themeSelect = document.getElementById('theme-select');
+      function applyTheme(mode) {
+        var resolved = mode;
+        if (mode === 'system') {
+          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        localStorage.setItem('ww-v7-theme', mode);
+        if (themeSelect && themeSelect.value !== mode) themeSelect.value = mode;
+        // sun/moon hint: data-theme-pref mirrors preference for CSS if needed
+        document.documentElement.setAttribute('data-theme-pref', mode);
+      }
+      var saved = localStorage.getItem('ww-v7-theme') || 'light';
+      if (themeSelect) {
+        themeSelect.value = saved;
+        themeSelect.addEventListener('change', function () { applyTheme(themeSelect.value); });
+      }
+      applyTheme(saved);
+      // keep select truthful if OS theme flips while on system
+      try {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('ww-v7-theme') || 'light') === 'system') applyTheme('system');
+        });
+      } catch (e) {}
+
+      var menu = document.querySelector('.menu-toggle');
+      var mobile = document.getElementById('mobile-nav');
+      if (menu && mobile) {
+        menu.addEventListener('click', function () {
+          var open = mobile.hasAttribute('hidden');
+          if (open) mobile.removeAttribute('hidden');
+          else mobile.setAttribute('hidden', '');
+          menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobile.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobile.setAttribute('hidden', '');
+            menu.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* Flow tabs */
+      var tabs = document.querySelectorAll('.flow-tabs [role="tab"]');
+      var diagrams = document.querySelectorAll('[data-flow-diagram]');
+      var texts = document.querySelectorAll('[data-flow-text]');
+      function selectFlow(name, btn) {
+        tabs.forEach(function (t) {
+          var on = t === btn;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+        diagrams.forEach(function (d) {
+          if (d.getAttribute('data-flow-diagram') === name) d.removeAttribute('hidden');
+          else d.setAttribute('hidden', '');
+        });
+        texts.forEach(function (p) {
+          if (p.getAttribute('data-flow-text') === name) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        var panel = document.getElementById('flow-panel');
+        if (panel) {
+          panel.classList.remove('in-view');
+          void panel.offsetWidth;
+          panel.classList.add('in-view');
+        }
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectFlow(btn.getAttribute('data-flow'), btn);
+        });
+      });
+
+      /* i18n */
+      if (window.WW_I18N) window.WW_I18N.init();
+    })();
+  </script>
+</body>
+</html>

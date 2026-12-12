@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M18 20
+           C28 10 42 14 50 24
+           L82 46
+           C90 52 90 60 82 66
+           L50 88
+           C42 96 26 94 18 84
+           C10 74 10 32 18 20
+           Z"
+        fill="#1A1A1A" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="33" y="42" width="10" height="10" rx="2.5" fill="#fff"/>
+  <rect x="57" y="42" width="10" height="10" rx="2.5" fill="#fff"/>
+</svg>

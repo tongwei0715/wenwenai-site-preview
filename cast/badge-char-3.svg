@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M42.21 14.50 Q50.00 10.00 57.79 14.50 L76.85 25.50 Q84.64 30.00 84.64 39.00 L84.64 61.00 Q84.64 70.00 76.85 74.50 L57.79 85.50 Q50.00 90.00 42.21 85.50 L23.15 74.50 Q15.36 70.00 15.36 61.00 L15.36 39.00 Q15.36 30.00 23.15 25.50 Z" fill="#00A693" stroke="#00A693" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="34" y="41" width="8" height="16" rx="4" fill="#fff" transform="rotate(22 38 49)"/>
+  <rect x="58" y="41" width="8" height="16" rx="4" fill="#fff" transform="rotate(-22 62 49)"/>
+</svg>
+

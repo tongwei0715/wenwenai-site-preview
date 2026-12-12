@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#00A490"/>
+  <g transform="translate(50 50) scale(0.78) translate(-50 -50)" opacity="0.92">
+    <ellipse cx="50" cy="50" rx="40" ry="30" fill="#007F70"/>
+  <path d="M34 40 L38 54 M66 40 L62 54" fill="none" stroke="#007F70" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- bold eyes on top so faces stay readable at 30px -->
+  <rect x="28" y="38" width="12" height="20" rx="5.5" fill="#fff"/>
+  <rect x="52" y="38" width="12" height="20" rx="5.5" fill="#fff"/>
+</svg>
